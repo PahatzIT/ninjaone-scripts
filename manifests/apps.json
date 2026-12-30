@@ -1,0 +1,220 @@
+{
+  "schema": 1,
+  "version": "26.12.2",
+  "category": "Windows Apps",
+  "language": "PowerShell",
+  "operatingSystem": "Windows",
+  "architecture": "All",
+  "runAs": "System",
+  "scripts": [
+    {
+      "name": "Windows - Computer - Inbox Apps Remover",
+      "file": "scripts/Apps/Windows - Computer - Inbox Apps Remover.ps1",
+      "scope": "Computer",
+      "description": "Removes selected inbox apps of Windows 11 for all existing and new users. Every app has its own field. Remove: the app is removed. Keep or empty: the app is left as it is and is not reinstalled. Calculator, Camera, Media Player, Paint, Photos and Snipping Tool always stay. Exit codes: 0 = all selected apps are gone, 1 = at least one error. Runs as System. Log file in C:\\Windows\\Logs\\NinjaOne-Scripts.",
+      "sha256": "1aa24d934d1cf1a683a3b135e830163913ed8dd8be505f6daeb5f0b3ccbb96f6",
+      "variables": [
+        {
+          "name": "Bing Search",
+          "parameter": "BingSearch",
+          "type": "Dropdown",
+          "description": "Remove or Keep. Package: Microsoft.BingSearch",
+          "options": [
+            "Remove",
+            "Keep"
+          ]
+        },
+        {
+          "name": "Clipchamp",
+          "parameter": "Clipchamp",
+          "type": "Dropdown",
+          "description": "Remove or Keep. Package: Clipchamp.Clipchamp",
+          "options": [
+            "Remove",
+            "Keep"
+          ]
+        },
+        {
+          "name": "Clock",
+          "parameter": "Clock",
+          "type": "Dropdown",
+          "description": "Remove or Keep. Package: Microsoft.WindowsAlarms",
+          "options": [
+            "Remove",
+            "Keep"
+          ]
+        },
+        {
+          "name": "Copilot",
+          "parameter": "Copilot",
+          "type": "Dropdown",
+          "description": "Remove or Keep. Package: Microsoft.Copilot",
+          "options": [
+            "Remove",
+            "Keep"
+          ]
+        },
+        {
+          "name": "Dev Home",
+          "parameter": "DevHome",
+          "type": "Dropdown",
+          "description": "Remove or Keep. Package: Microsoft.Windows.DevHome",
+          "options": [
+            "Remove",
+            "Keep"
+          ]
+        },
+        {
+          "name": "Feedback Hub",
+          "parameter": "FeedbackHub",
+          "type": "Dropdown",
+          "description": "Remove or Keep. Package: Microsoft.WindowsFeedbackHub",
+          "options": [
+            "Remove",
+            "Keep"
+          ]
+        },
+        {
+          "name": "Get Help",
+          "parameter": "GetHelp",
+          "type": "Dropdown",
+          "description": "Remove or Keep. Package: Microsoft.GetHelp",
+          "options": [
+            "Remove",
+            "Keep"
+          ]
+        },
+        {
+          "name": "Microsoft Store",
+          "parameter": "MicrosoftStore",
+          "type": "Dropdown",
+          "description": "Remove or Keep. Package: Microsoft.WindowsStore, Microsoft.StorePurchaseApp",
+          "options": [
+            "Remove",
+            "Keep"
+          ]
+        },
+        {
+          "name": "News",
+          "parameter": "News",
+          "type": "Dropdown",
+          "description": "Remove or Keep. Package: Microsoft.BingNews",
+          "options": [
+            "Remove",
+            "Keep"
+          ]
+        },
+        {
+          "name": "Outlook",
+          "parameter": "Outlook",
+          "type": "Dropdown",
+          "description": "Remove or Keep. Package: Microsoft.OutlookForWindows",
+          "options": [
+            "Remove",
+            "Keep"
+          ]
+        },
+        {
+          "name": "Phone Link",
+          "parameter": "PhoneLink",
+          "type": "Dropdown",
+          "description": "Remove or Keep. Package: Microsoft.YourPhone",
+          "options": [
+            "Remove",
+            "Keep"
+          ]
+        },
+        {
+          "name": "Power Automate",
+          "parameter": "PowerAutomate",
+          "type": "Dropdown",
+          "description": "Remove or Keep. Package: Microsoft.PowerAutomateDesktop",
+          "options": [
+            "Remove",
+            "Keep"
+          ]
+        },
+        {
+          "name": "Quick Assist",
+          "parameter": "QuickAssist",
+          "type": "Dropdown",
+          "description": "Remove or Keep. Package: MicrosoftCorporationII.QuickAssist",
+          "options": [
+            "Remove",
+            "Keep"
+          ]
+        },
+        {
+          "name": "Solitaire Collection",
+          "parameter": "SolitaireCollection",
+          "type": "Dropdown",
+          "description": "Remove or Keep. Package: Microsoft.MicrosoftSolitaireCollection",
+          "options": [
+            "Remove",
+            "Keep"
+          ]
+        },
+        {
+          "name": "Terminal",
+          "parameter": "Terminal",
+          "type": "Dropdown",
+          "description": "Remove or Keep. Package: Microsoft.WindowsTerminal",
+          "options": [
+            "Remove",
+            "Keep"
+          ]
+        },
+        {
+          "name": "To Do",
+          "parameter": "ToDo",
+          "type": "Dropdown",
+          "description": "Remove or Keep. Package: Microsoft.Todos",
+          "options": [
+            "Remove",
+            "Keep"
+          ]
+        },
+        {
+          "name": "Weather",
+          "parameter": "Weather",
+          "type": "Dropdown",
+          "description": "Remove or Keep. Package: Microsoft.BingWeather",
+          "options": [
+            "Remove",
+            "Keep"
+          ]
+        },
+        {
+          "name": "Widgets Platform Runtime",
+          "parameter": "WidgetsPlatformRuntime",
+          "type": "Dropdown",
+          "description": "Remove or Keep. Package: Microsoft.WidgetsPlatformRuntime",
+          "options": [
+            "Remove",
+            "Keep"
+          ]
+        },
+        {
+          "name": "Xbox App",
+          "parameter": "XboxApp",
+          "type": "Dropdown",
+          "description": "Remove or Keep. Package: Microsoft.GamingApp",
+          "options": [
+            "Remove",
+            "Keep"
+          ]
+        },
+        {
+          "name": "Xbox Components",
+          "parameter": "XboxComponents",
+          "type": "Dropdown",
+          "description": "Remove or Keep. Package: Microsoft.XboxGamingOverlay, Microsoft.XboxIdentityProvider, Microsoft.Xbox.TCUI, Microsoft.XboxSpeechToTextOverlay",
+          "options": [
+            "Remove",
+            "Keep"
+          ]
+        }
+      ]
+    }
+  ]
+}

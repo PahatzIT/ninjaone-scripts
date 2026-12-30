@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "version": "26.12.1",
+  "version": "26.12.2",
   "categoryPrefix": "Windows ",
   "language": "PowerShell",
   "operatingSystem": "Windows",
   "architecture": "All",
   "runAs": "System",
-  "scripts": 3,
-  "fields": 33,
+  "scripts": 12,
+  "fields": 64,
   "categories": [
     {
       "category": "Windows Notifications",
@@ -18,8 +18,26 @@
     {
       "category": "Windows Settings",
       "manifest": "manifests/settings.json",
+      "scripts": 3,
+      "fields": 15
+    },
+    {
+      "category": "Windows Apps",
+      "manifest": "manifests/apps.json",
       "scripts": 1,
-      "fields": 11
+      "fields": 20
+    },
+    {
+      "category": "Windows Maintenance",
+      "manifest": "manifests/maintenance.json",
+      "scripts": 2,
+      "fields": 4
+    },
+    {
+      "category": "Windows Reports",
+      "manifest": "manifests/reports.json",
+      "scripts": 4,
+      "fields": 3
     }
   ]
 }

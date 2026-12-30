@@ -12,6 +12,15 @@ PowerShell scripts for the NinjaOne automation library. All settings are form fi
 | [Display Popup](<scripts/Notifications/Windows - User - Display Popup.ps1>) | Shows a window with one or two buttons to all signed-in users and writes the answer to NinjaOne. With ready-made texts for a restart reminder and an offboarding notice | 13 |
 | [Display Notification](<scripts/Notifications/Windows - User - Display Notification.ps1>) | Sends a Windows notification, optionally with an image, snooze times or as important | 9 |
 | [Windows 11 UI Customization](<scripts/Settings/Windows - User - Windows 11 UI Customization.ps1>) | Sets the taskbar, Snap and File Explorer for all existing and new users | 11 |
+| [Inbox Apps Remover](<scripts/Apps/Windows - Computer - Inbox Apps Remover.ps1>) | Removes selected Microsoft apps for all existing and new users, one field for each app | 20 |
+| [Branding](<scripts/Settings/Windows - Computer - Branding.ps1>) | Sets phone, hours and website of the support in the Windows settings | 3 |
+| [Fast Startup](<scripts/Settings/Windows - Computer - Fast Startup.ps1>) | Enables or disables Fast Startup | 1 |
+| [Windows Image Repair](<scripts/Maintenance/Windows - Computer - Windows Image Repair.ps1>) | Checks or repairs Windows with DISM, optionally with System File Check and cleanup | 3 |
+| [Time Sync](<scripts/Maintenance/Windows - Computer - Time Sync.ps1>) | Starts the time service and synchronizes the time | 1 |
+| [Secure Boot Certificate Check](<scripts/Reports/Windows - Computer - Secure Boot Certificate Check.ps1>) | Shows if Secure Boot is on and has the new certificates of 2023 | 0 |
+| [SSD Health Check](<scripts/Reports/Windows - Computer - SSD Health Check.ps1>) | Reads health, wear and write errors of all SSDs | 2 |
+| [Local Admins Report](<scripts/Reports/Windows - Computer - Local Admins Report.ps1>) | Lists all members of the local administrators group | 0 |
+| [Remote Access Tools Check](<scripts/Reports/Windows - Computer - Remote Access Tools Check.ps1>) | Finds tools like TeamViewer or AnyDesk that are not allowed | 1 |
 
 Every field is explained in the header of the script and in NinjaOne.
 
@@ -53,9 +62,22 @@ You can also create a script by hand: PowerShell, Windows, architecture All, run
 - **UI Customization:** Taskbar Position needs Windows 11 24H2 or 25H2 with the updates from August 27, 2026 or newer.
 - Logs are in `C:\Windows\Logs\NinjaOne-Scripts`.
 
+## Use the reports in conditions
+
+Create a **Script result condition** in a policy and select the script:
+
+| Script | Result code | Output contains |
+|---|---|---|
+| Secure Boot Certificate Check, certificates are old | any | `[Alert]` |
+| Secure Boot Certificate Check, Secure Boot is off | any | `Secure Boot is disabled!` |
+| SSD Health Check | any | `[Alert]` |
+| Remote Access Tools Check | not equal to 0 | empty |
+
 ## Test status
 
-As of 2026-12-30, the original versions of all three scripts ran on one device with Windows 11 Pro 26H2. This edition has other names for company, folders and tasks. It was tested with simulated Windows commands, but not on a real device yet. For the messages, the offboarding notice was tested on the device. Restart reminder, images, snooze and "Important" were not.
+The nine scripts for apps, maintenance, reports, branding and Fast Startup were only tested with simulated Windows commands, not on a real device yet.
+
+As of 2026-12-30, the original versions of the two message scripts and the UI customization ran on one device with Windows 11 Pro 26H2. This edition has other names for company, folders and tasks. It was tested with simulated Windows commands, but not on a real device yet. For the messages, the offboarding notice was tested on the device. Restart reminder, images, snooze and "Important" were not.
 
 The importer comes from [ninjaone-admx-policies](https://github.com/PahatzIT/ninjaone-admx-policies). It has not been run with this repository yet. It depends on the current NinjaOne console, a change there can break it.
 

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "26.12.1",
+  "version": "26.12.2",
   "category": "Windows Settings",
   "language": "PowerShell",
   "operatingSystem": "Windows",
@@ -126,6 +126,55 @@
           "options": [
             "Yes",
             "No"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Windows - Computer - Branding",
+      "file": "scripts/Settings/Windows - Computer - Branding.ps1",
+      "scope": "Computer",
+      "description": "Sets phone number, hours and website of the support in the Windows settings under System - About. An empty field is not touched, Not Configured removes the entry. Manufacturer and model of the computer are never changed. Exit codes: 0 = done, 1 = error. Runs as System. Log file in C:\\Windows\\Logs\\NinjaOne-Scripts.",
+      "sha256": "e378bb93579ae5265e69029e16ae2c96b03fb47060f7b0b1236a178fabe9f416",
+      "variables": [
+        {
+          "name": "Support Phone",
+          "parameter": "SupportPhone",
+          "type": "String/Text",
+          "description": "Phone number of the support.",
+          "options": []
+        },
+        {
+          "name": "Support Hours",
+          "parameter": "SupportHours",
+          "type": "String/Text",
+          "description": "Hours in which the support is available.",
+          "options": []
+        },
+        {
+          "name": "Support Url",
+          "parameter": "SupportUrl",
+          "type": "String/Text",
+          "description": "Address of the support page. It must start with https:// or http://.",
+          "options": []
+        }
+      ]
+    },
+    {
+      "name": "Windows - Computer - Fast Startup",
+      "file": "scripts/Settings/Windows - Computer - Fast Startup.ps1",
+      "scope": "Computer",
+      "description": "Enables or disables Fast Startup of Windows. Hibernation itself is not touched. Exit codes: 0 = done, 1 = error. Runs as System. Log file in C:\\Windows\\Logs\\NinjaOne-Scripts.",
+      "sha256": "c3b6035943b99556e114a33412e6a0211fa23ba3f4867afd37a883915989b55e",
+      "variables": [
+        {
+          "name": "Fast Startup",
+          "parameter": "FastStartup",
+          "type": "Dropdown",
+          "description": "Enable or Disable.",
+          "options": [
+            "Enable",
+            "Disable"
           ]
         }
       ]

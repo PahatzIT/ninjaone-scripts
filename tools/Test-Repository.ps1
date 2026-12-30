@@ -55,7 +55,7 @@ foreach ($Entry in $Index.categories) {
 
         $Parameters = @($Ast.ParamBlock.Parameters | ForEach-Object { $_.Name.VariablePath.UserPath })
         $Fields = @($Script.variables)
-        if ($Fields.Count -lt 1 -or $Fields.Count -gt 20) { $Problems.Add("$($Script.name): $($Fields.Count) fields") }
+        if ($Fields.Count -gt 20) { $Problems.Add("$($Script.name): $($Fields.Count) fields") }
         if (($Parameters -join ',') -ne (@($Fields | ForEach-Object { $_.parameter }) -join ',')) { $Problems.Add("$($Script.name): fields and parameters are different") }
         foreach ($Field in $Fields) {
             if ($Field.name.Replace(' ', '') -ne $Field.parameter) { $Problems.Add("$($Script.name): field name does not fit: $($Field.name)") }

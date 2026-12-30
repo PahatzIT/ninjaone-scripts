@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "version": "26.12.2",
+  "category": "Windows Maintenance",
+  "language": "PowerShell",
+  "operatingSystem": "Windows",
+  "architecture": "All",
+  "runAs": "System",
+  "scripts": [
+    {
+      "name": "Windows - Computer - Windows Image Repair",
+      "file": "scripts/Maintenance/Windows - Computer - Windows Image Repair.ps1",
+      "scope": "Computer",
+      "description": "Checks and repairs the Windows system files (DISM and SFC). Check Health is fast and only reads the stored state. Scan Health searches for damage and takes several minutes. Restore Health also repairs the damage with files from Windows Update. The computer is never restarted. Runs as System. Log file in C:\\Windows\\Logs\\NinjaOne-Scripts.",
+      "sha256": "7435e69c081fc14fc812173f7b7c846fd5b4f6ef61ba873777e01080677d8d16",
+      "variables": [
+        {
+          "name": "Action",
+          "parameter": "Action",
+          "type": "Dropdown",
+          "description": "What is done with the Windows image.",
+          "options": [
+            "Check Health",
+            "Scan Health",
+            "Restore Health"
+          ]
+        },
+        {
+          "name": "System File Check",
+          "parameter": "SystemFileCheck",
+          "type": "Dropdown",
+          "description": "Also runs sfc /scannow afterwards. No is the default.",
+          "options": [
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "name": "Component Cleanup",
+          "parameter": "ComponentCleanup",
+          "type": "Dropdown",
+          "description": "Also removes old versions of updates to free up space. No is the default.",
+          "options": [
+            "Yes",
+            "No"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Windows - Computer - Time Sync",
+      "file": "scripts/Maintenance/Windows - Computer - Time Sync.ps1",
+      "scope": "Computer",
+      "description": "Synchronizes the clock of the computer now. Starts the Windows time service if needed and synchronizes the time with the configured time server. Runs as System. Log file in C:\\Windows\\Logs\\NinjaOne-Scripts.",
+      "sha256": "0ab5b6fc97d06671edf96dae90495b560b7db6eae2394c5367a188aa18b59886",
+      "variables": [
+        {
+          "name": "Set Time Service to Automatic",
+          "parameter": "SetTimeServiceToAutomatic",
+          "type": "Dropdown",
+          "description": "Yes also turns on a disabled time service and starts it with Windows. No is the default.",
+          "options": [
+            "Yes",
+            "No"
+          ]
+        }
+      ]
+    }
+  ]
+}

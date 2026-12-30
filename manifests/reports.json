@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "version": "26.12.2",
+  "category": "Windows Reports",
+  "language": "PowerShell",
+  "operatingSystem": "Windows",
+  "architecture": "All",
+  "runAs": "System",
+  "scripts": [
+    {
+      "name": "Windows - Computer - Secure Boot Certificate Check",
+      "file": "scripts/Reports/Windows - Computer - Secure Boot Certificate Check.ps1",
+      "scope": "Computer",
+      "description": "Checks if the new Secure Boot certificates from 2023 are installed. The old Microsoft certificates for Secure Boot expire in 2026. The script reads the state that Windows reports and changes nothing. The output is used by conditions in NinjaOne: - \"[Alert]\": the certificates are not up to date. - \"Secure Boot is disabled!\": Secure Boot is turned off. Runs as System. Log file in C:\\Windows\\Logs\\NinjaOne-Scripts.",
+      "sha256": "30ff35cf8e704e86b43c551e460eed1ca8a2da53da079dba6e69dde0db81360a",
+      "variables": []
+    },
+    {
+      "name": "Windows - Computer - SSD Health Check",
+      "file": "scripts/Reports/Windows - Computer - SSD Health Check.ps1",
+      "scope": "Computer",
+      "description": "Checks the health and the wear of all SSDs. Reads the health data of the internal and external SSDs and changes nothing. The output is used by a condition in NinjaOne: - \"[Alert]\": an SSD is worn, reports errors or is not healthy. Runs as System. Log file in C:\\Windows\\Logs\\NinjaOne-Scripts.",
+      "sha256": "6037f4ceadf5f3c5ad8b76f7f9b4d0705dbd358d2be9af4edd2c9ea52b3e23b0",
+      "variables": [
+        {
+          "name": "Wear Limit",
+          "parameter": "WearLimit",
+          "type": "Integer",
+          "description": "Alert from this wear in percent, 100 = used up. Empty = 80.",
+          "options": []
+        },
+        {
+          "name": "Write Error Limit",
+          "parameter": "WriteErrorLimit",
+          "type": "Integer",
+          "description": "Alert from this number of write errors. Empty = 1.",
+          "options": []
+        }
+      ]
+    },
+    {
+      "name": "Windows - Computer - Local Admins Report",
+      "file": "scripts/Reports/Windows - Computer - Local Admins Report.ps1",
+      "scope": "Computer",
+      "description": "Lists all members of the local group Administrators. Shows name, type, origin and state of every member and changes nothing. Members of groups from a domain or from Entra ID are not resolved. Runs as System. Log file in C:\\Windows\\Logs\\NinjaOne-Scripts.",
+      "sha256": "251f707325078f35d5d75b8f1c09aaa0ff2fafcb0196b9ea508debe45f4523ad",
+      "variables": []
+    },
+    {
+      "name": "Windows - Computer - Remote Access Tools Check",
+      "file": "scripts/Reports/Windows - Computer - Remote Access Tools Check.ps1",
+      "scope": "Computer",
+      "description": "Searches for tools for remote access. Searches installed programs, services and running processes and changes nothing. NinjaOne itself is not reported. Tools that are neither installed nor running are not found. Exit codes: 0 = nothing found, 1 = at least one tool found or error. Runs as System. Log file in C:\\Windows\\Logs\\NinjaOne-Scripts.",
+      "sha256": "6b4ab1cc1fbb81bb69643c74d894fea7e975e3b33d91d5e2d0695aaf8dd7f022",
+      "variables": [
+        {
+          "name": "Allowed Tools",
+          "parameter": "AllowedTools",
+          "type": "String/Text",
+          "description": "These tools are not reported. Separate them with commas, for example: TeamViewer, AnyDesk.",
+          "options": []
+        }
+      ]
+    }
+  ]
+}

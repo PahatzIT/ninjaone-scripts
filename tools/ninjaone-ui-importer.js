@@ -213,6 +213,8 @@
     if (saved.name !== script.name) wrong.push('name');
     if (saved.description !== script.description) wrong.push('description');
     if (decode(saved.code) !== script.code) wrong.push('code');
+    // NinjaOne leaves the list out for scripts without fields.
+    saved.scriptVariables = saved.scriptVariables || [];
     if (saved.scriptVariables.length !== script.variables.length) wrong.push('number of fields');
     script.variables.forEach((field, i) => {
       const other = saved.scriptVariables[i] || {};
