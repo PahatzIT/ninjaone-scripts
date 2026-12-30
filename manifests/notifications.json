@@ -1,0 +1,204 @@
+{
+  "schema": 1,
+  "version": "26.12.1",
+  "category": "Windows Notifications",
+  "language": "PowerShell",
+  "operatingSystem": "Windows",
+  "architecture": "All",
+  "runAs": "System",
+  "scripts": [
+    {
+      "name": "Windows - User - Display Popup",
+      "file": "scripts/Notifications/Windows - User - Display Popup.ps1",
+      "scope": "User",
+      "description": "Shows a popup window to all signed-in users. The window stays in front and shows a message with one or two buttons. The answer of the user is written to the log and to NinjaOne. \"Restart Reminder\" has ready-made texts. The right button restarts the computer after 60 seconds, the left button only closes the window. \"Offboarding Notice\" tells the user that the management ends on the first day of the next month. It stops when the registry value OffboardingDate exists. For texts in two languages write: German text {en} English text. The language of Windows decides. {br} = new line, {date} = first day of the next month, {phone} and {email} = contact fields. Set the timeout of the script longer than \"Close After Minutes\". Runs as System. Log file in C:\\Windows\\Logs\\NinjaOne-Scripts.",
+      "sha256": "2575eb6bb72fe83e57a60cf873c54cb3f8107de2d5fd0ed9a6abaa525789866c",
+      "variables": [
+        {
+          "name": "Message Type",
+          "parameter": "MessageType",
+          "type": "Dropdown",
+          "description": "Own Message is the default. The other two have ready-made texts that can be changed.",
+          "options": [
+            "Own Message",
+            "Restart Reminder",
+            "Offboarding Notice"
+          ]
+        },
+        {
+          "name": "Title",
+          "parameter": "Title",
+          "type": "String/Text",
+          "description": "Headline. Two languages: German {en} English.",
+          "options": []
+        },
+        {
+          "name": "Message",
+          "parameter": "Message",
+          "type": "String/Text",
+          "description": "Text of the message. {br} = new line. Two languages: German {en} English.",
+          "options": []
+        },
+        {
+          "name": "Right Button Text",
+          "parameter": "RightButtonText",
+          "type": "String/Text",
+          "description": "OK is the default. Two languages: German {en} English.",
+          "options": []
+        },
+        {
+          "name": "Right Button Command",
+          "parameter": "RightButtonCommand",
+          "type": "String/Text",
+          "description": "Command that runs as the user after a click. Not for Restart Reminder.",
+          "options": []
+        },
+        {
+          "name": "Left Button Text",
+          "parameter": "LeftButtonText",
+          "type": "String/Text",
+          "description": "Empty = no left button. Two languages: German {en} English.",
+          "options": []
+        },
+        {
+          "name": "Left Button Command",
+          "parameter": "LeftButtonCommand",
+          "type": "String/Text",
+          "description": "Command that runs as the user after a click.",
+          "options": []
+        },
+        {
+          "name": "Contact Phone",
+          "parameter": "ContactPhone",
+          "type": "String/Text",
+          "description": "For Offboarding Notice or {phone} in own texts.",
+          "options": []
+        },
+        {
+          "name": "Contact Email",
+          "parameter": "ContactEmail",
+          "type": "String/Text",
+          "description": "For Offboarding Notice or {email} in own texts.",
+          "options": []
+        },
+        {
+          "name": "Close After Minutes",
+          "parameter": "CloseAfterMinutes",
+          "type": "Integer",
+          "description": "Time limit from 1 to 1440 minutes. 8 is the default.",
+          "options": []
+        },
+        {
+          "name": "When Time Is Up",
+          "parameter": "WhenTimeIsUp",
+          "type": "Dropdown",
+          "description": "Close Window is the default.",
+          "options": [
+            "Close Window",
+            "Click Right Button",
+            "Click Left Button"
+          ]
+        },
+        {
+          "name": "User Can Close",
+          "parameter": "UserCanClose",
+          "type": "Dropdown",
+          "description": "No blocks the X of the window, the user has to click a button. Yes is the default.",
+          "options": [
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "name": "Logo",
+          "parameter": "Logo",
+          "type": "String/Text",
+          "description": "Address with https:// or path of a png or jpg file. Empty = company name as text.",
+          "options": []
+        }
+      ]
+    },
+    {
+      "name": "Windows - User - Display Notification",
+      "file": "scripts/Notifications/Windows - User - Display Notification.ps1",
+      "scope": "User",
+      "description": "Sends a Windows notification to all signed-in users. The notification appears at the edge of the screen and stays in the notification center. The sender is the company name. \"Offboarding Notice\" has a ready-made text with the first day of the next month. It stops when the registry value OffboardingDate exists. For texts in two languages write: German text {en} English text. The language of Windows decides. {br} = new line, {date} = first day of the next month, {phone} and {email} = contact fields. Runs as System. Log file in C:\\Windows\\Logs\\NinjaOne-Scripts.",
+      "sha256": "7c4ccd9dc54e7467c3bf16703d66cdd72724ea741280e76fe0b22e60b4df9f5a",
+      "variables": [
+        {
+          "name": "Message Type",
+          "parameter": "MessageType",
+          "type": "Dropdown",
+          "description": "Own Message is the default. The text of the notice can be changed.",
+          "options": [
+            "Own Message",
+            "Offboarding Notice"
+          ]
+        },
+        {
+          "name": "Title",
+          "parameter": "Title",
+          "type": "String/Text",
+          "description": "Headline, up to 64 characters. Two languages: German {en} English.",
+          "options": []
+        },
+        {
+          "name": "Message",
+          "parameter": "Message",
+          "type": "String/Text",
+          "description": "Text of the message, up to 200 characters. Two languages: German {en} English.",
+          "options": []
+        },
+        {
+          "name": "Contact Phone",
+          "parameter": "ContactPhone",
+          "type": "String/Text",
+          "description": "For Offboarding Notice or {phone} in own texts.",
+          "options": []
+        },
+        {
+          "name": "Contact Email",
+          "parameter": "ContactEmail",
+          "type": "String/Text",
+          "description": "For Offboarding Notice or {email}. The notice shows the phone number first.",
+          "options": []
+        },
+        {
+          "name": "Important",
+          "parameter": "Important",
+          "type": "Dropdown",
+          "description": "Yes is also shown during Do Not Disturb and stays until it is closed. No is the default.",
+          "options": [
+            "Yes",
+            "No"
+          ]
+        },
+        {
+          "name": "Snooze Times In Minutes",
+          "parameter": "SnoozeTimesInMinutes",
+          "type": "String/Text",
+          "description": "Up to 5 numbers separated by commas, for example 15, 60, 240. Empty = no snooze.",
+          "options": []
+        },
+        {
+          "name": "Image",
+          "parameter": "Image",
+          "type": "String/Text",
+          "description": "Address with https:// or path of a png or jpg file.",
+          "options": []
+        },
+        {
+          "name": "Image Style",
+          "parameter": "ImageStyle",
+          "type": "Dropdown",
+          "description": "Icon is the default. Large Image is best with 364 x 180 pixels.",
+          "options": [
+            "Icon",
+            "Round Icon",
+            "Large Image"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "version": "26.12.1",
+  "categoryPrefix": "Windows ",
+  "language": "PowerShell",
+  "operatingSystem": "Windows",
+  "architecture": "All",
+  "runAs": "System",
+  "scripts": 3,
+  "fields": 33,
+  "categories": [
+    {
+      "category": "Windows Notifications",
+      "manifest": "manifests/notifications.json",
+      "scripts": 2,
+      "fields": 22
+    },
+    {
+      "category": "Windows Settings",
+      "manifest": "manifests/settings.json",
+      "scripts": 1,
+      "fields": 11
+    }
+  ]
+}

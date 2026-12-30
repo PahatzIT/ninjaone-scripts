@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "version": "26.12.1",
+  "category": "Windows Settings",
+  "language": "PowerShell",
+  "operatingSystem": "Windows",
+  "architecture": "All",
+  "runAs": "System",
+  "scripts": [
+    {
+      "name": "Windows - User - Windows 11 UI Customization",
+      "file": "scripts/Settings/Windows - User - Windows 11 UI Customization.ps1",
+      "scope": "User",
+      "description": "Customizes the taskbar, Snap and File Explorer of Windows 11 for all existing and new users. An empty field is not touched. Users can still change the settings afterwards. Runs as System. Log file in C:\\Windows\\Logs\\NinjaOne-Scripts.",
+      "sha256": "fbf75b8a093f0935825724766ec495d0a1afd4650d7dfb22252991855f972542",
+      "variables": [
+        {
+          "name": "Taskbar Alignment",
+          "parameter": "TaskbarAlignment",
+          "type": "Dropdown",
+          "description": "Position of the icons on the taskbar.",
+          "options": [
+            "Left",
+            "Center"
+          ]
+        },
+        {
+          "name": "Taskbar Position",
+          "parameter": "TaskbarPosition",
+          "type": "Dropdown",
+          "description": "Edge of the screen. Needs the Windows updates from August 27, 2026 or newer. The search box is only shown at the top or bottom.",
+          "options": [
+            "Bottom",
+            "Top",
+            "Left",
+            "Right"
+          ]
+        },
+        {
+          "name": "Show Seconds in Taskbar",
+          "parameter": "ShowSecondsInTaskbar",
+          "type": "Dropdown",
+          "description": "Shows seconds in the clock.",
+          "options": [
+            "On",
+            "Off"
+          ]
+        },
+        {
+          "name": "Show Battery Percentage in Taskbar",
+          "parameter": "ShowBatteryPercentageInTaskbar",
+          "type": "Dropdown",
+          "description": "Only visible on devices with a battery.",
+          "options": [
+            "On",
+            "Off"
+          ]
+        },
+        {
+          "name": "Search Button",
+          "parameter": "SearchButton",
+          "type": "Dropdown",
+          "description": "Search on the taskbar.",
+          "options": [
+            "Hide",
+            "Icon Only",
+            "Icon and Label",
+            "Search Box"
+          ]
+        },
+        {
+          "name": "Task View",
+          "parameter": "TaskView",
+          "type": "Dropdown",
+          "description": "Task View button on the taskbar.",
+          "options": [
+            "Show",
+            "Hide"
+          ]
+        },
+        {
+          "name": "Share Window from Taskbar",
+          "parameter": "ShareWindowFromTaskbar",
+          "type": "Dropdown",
+          "description": "Shares a window in a meeting directly from the taskbar.",
+          "options": [
+            "On",
+            "Off"
+          ]
+        },
+        {
+          "name": "Show Snap Layouts at Top of Screen",
+          "parameter": "ShowSnapLayoutsAtTopOfScreen",
+          "type": "Dropdown",
+          "description": "Shows the layouts when a window is moved to the top of the screen.",
+          "options": [
+            "On",
+            "Off"
+          ]
+        },
+        {
+          "name": "Show Tick Boxes in Explorer",
+          "parameter": "ShowTickBoxesInExplorer",
+          "type": "Dropdown",
+          "description": "Tick boxes to select files and folders.",
+          "options": [
+            "On",
+            "Off"
+          ]
+        },
+        {
+          "name": "Show File Extensions",
+          "parameter": "ShowFileExtensions",
+          "type": "Dropdown",
+          "description": "Shows for example .docx or .exe after the file name.",
+          "options": [
+            "On",
+            "Off"
+          ]
+        },
+        {
+          "name": "Restart Explorer",
+          "parameter": "RestartExplorer",
+          "type": "Dropdown",
+          "description": "Yes applies the changes at once, open Explorer windows are closed. No applies them at the next sign-in.",
+          "options": [
+            "Yes",
+            "No"
+          ]
+        }
+      ]
+    }
+  ]
+}
